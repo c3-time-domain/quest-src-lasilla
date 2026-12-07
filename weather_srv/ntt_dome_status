@@ -120,7 +120,7 @@ if ( $dt > $DATE_TOLERANCE ) then
 endif
 
 if ( $ntt_status == "OPEN" && $twoptwo_status == "OPEN" ) then
-  echo "$date $weather_state $OPEN"
+  echo "$date $weather_state OPEN"
 else if ($ntt_status == "CLOSED" && $twoptwo_status == "CLOSED" ) then
   echo "$date $weather_state CLOSED"
 else

@@ -107,7 +107,8 @@ cd $LS4_ROOT/logs
 # sun goes down and the other domes are open.
 #
 #echo "OPEN " `date -u ` " " `date +"%s"` >! $COMMAND_FILE
-echo "CLOSE " `date -u ` " " `date +"%s"` >! $COMMAND_FILE
+# this close command commented out MAY 20
+#echo "CLOSE " `date -u ` " " `date +"%s"` >! $COMMAND_FILE
 #
 # if sun is up, wait until it goes down and then wait
 # and extra STARTUP_DELAY before starting questctl and 

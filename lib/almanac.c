@@ -4334,7 +4334,9 @@ Almanac *almanac;
 	double geora, geodec, geodist;  /* geocent for moon, not used here.*/
 	double locjdb, locjde;
 	double rasun, decsun, min_alt, max_alt;
-	double hasunset, jdsunset=0.0, jdsunrise=0.0, sid;
+    double hasun, az, sun_alt; /* added by AMG May 15, 2026 */
+    double hasunset, jdsunset=0.0, jdsunrise=0.0, sid;
+    double truejd;
 	double /*hamoonrise,*/ hamoonset, tmoonrise, tmoonset,
 		jdmoonrise, jdmoonset=0.0;
 	double hatwilight, jdtwilight, jdetw=0.0, jdmtw=0.0;
@@ -4346,9 +4348,9 @@ Almanac *almanac;
 	find_dst_bounds(date.y,stdz,use_dst,jdb,jde);
 	locjdb = *jdb-stdz/24.;
 	locjde = *jde-(stdz-1)/24.;
-	date.h = 18;  /* local afternoon */
-	date.mn = 0;
-	date.s = 0;  /* afternoon */
+	/*date.h = 8;*/  /* local afternoon */
+	/*date.mn = 0;*/
+	/*date.s = 0;*/  /* afternoon */
 
 	oprntf("\n#Almanac for %s:\n#long. ",site_name);
 	put_coords(longit,2);
@@ -4357,6 +4359,19 @@ Almanac *almanac;
 	oprntf(" (d.m), elev. %5.0f m\n",elevsea);
         oprntf("#twilight ends when sun above %7.3f deg\n",TWILIGHT_ELEV);
 	jd = date_to_jd(date); /* not really jd; local equivalent */
+ 
+    /* AMG KWL ADDED SUN ALTITUDE 20260515 */
+    truejd = true_jd(date,use_dst,0,0,stdz); 
+    lpsun(jd,&rasun,&decsun);
+    hasun = lst(truejd,longit) - rasun;
+    sun_alt = altit(decsun,hasun,lat,&az); 
+    oprntf("SUN RA: %f SUN DEC: %f \n",rasun,decsun);
+    oprntf("SUN HA: %f \n",hasun);
+    oprntf("LST: %f \n", lst(jd,longit));
+    oprntf("SUN az: %f \n",az);
+    oprntf("# SUN ALTITUDE: %3.0f deg\n",sun_alt);
+    /*END of edits*/
+
 	if(use_dst > 0) {
 		oprntf("#%s Daylight Savings Time assumed from 2 AM on\n#",zone_name);
 		print_calendar(locjdb,&dow);
